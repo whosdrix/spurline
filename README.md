@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img src=".github/assets/demo.gif" alt="spurline: three worktrees created with git worktree add, each one gets its own port, Postgres database and Redis database, then spurline ls shows them side by side" width="760">
+  <img src=".github/assets/demo.gif" alt="spurline: two worktrees created with git worktree add, each one gets its own port, Postgres database and Redis database, then spurline ls shows them side by side" width="760">
 </p>
 
 Worktrees split your files, not your running app. Start a second coding agent in a second worktree and its dev server fights the first one for port 3000, both branches run migrations against the same local Postgres, and their Redis keys get mixed up. spurline fixes the boring part: each worktree gets a slot, and the slot decides its ports, its database and its env.
