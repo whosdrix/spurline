@@ -1,0 +1,38 @@
+[package]
+name = "spurline"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+description = "Give every git worktree its own ports, databases and .env, so parallel coding agents stop colliding"
+license = "MIT"
+repository = "https://github.com/whosdrix/spurline"
+homepage = "https://github.com/whosdrix/spurline"
+readme = "README.md"
+keywords = ["git", "worktree", "ports", "database", "agents"]
+categories = ["command-line-utilities", "development-tools"]
+exclude = [".github/", "scripts/", "dist-workspace.toml"]
+
+[dependencies]
+anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive", "env"] }
+dirs = "7.0.0"
+mysql = { version = "28.0.4", default-features = false, features = ["minimal-rust"] }
+postgres = "0.19.14"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+toml = "1.2.3"
+yaml-rust2 = "0.13.2"
+
+[dev-dependencies]
+assert_cmd = "2.2.2"
+predicates = "3.1.4"
+tempfile = "3.27.0"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+
+[profile.dist]
+inherits = "release"
+lto = "thin"
