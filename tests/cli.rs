@@ -151,9 +151,7 @@ fn down_puts_the_env_file_back() {
 
 #[test]
 fn copies_env_files_from_main_and_templates_vars() {
-    let cfg = format!(
-        "[ports]\nstep = 10\nPORT = 42000\n\n[env]\nfiles = [\".env.local\"]\ncopy = [\".env\"]\n\n[env.vars]\nAPP_URL = \"http://localhost:{{PORT}}/{{slug}}\"\nKEY = \"{{env.SECRET}}-{{slot}}\"\n"
-    );
+    let cfg = "[ports]\nstep = 10\nPORT = 42000\n\n[env]\nfiles = [\".env.local\"]\ncopy = [\".env\"]\n\n[env.vars]\nAPP_URL = \"http://localhost:{PORT}/{slug}\"\nKEY = \"{env.SECRET}-{slot}\"\n";
     let e = Env::new(&[
         ("spurline.toml", &cfg),
         (".gitignore", ".env\n.env.local\n"),
