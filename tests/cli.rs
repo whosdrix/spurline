@@ -224,13 +224,16 @@ fn refuses_to_write_into_a_tracked_file() {
 
 #[test]
 fn run_passes_env_and_exit_code() {
-    let e = Env::new(&[("spurline.toml", PORTS), (".gitignore", ".env\n")]);
+    let e = Env::new(&[
+        ("spurline.toml", "[ports]\nstep = 10\nPORT = 43000\n"),
+        (".gitignore", ".env\n"),
+    ]);
     let a = e.worktree("feat-a");
     e.cmd(&a)
         .args(["run", "--", "sh", "-c", "echo $PORT; exit 3"])
         .assert()
         .code(3)
-        .stdout("41010\n");
+        .stdout("43010\n");
 }
 
 #[test]
@@ -255,7 +258,10 @@ fn sqlite_is_copied_and_removed() {
 
 #[test]
 fn git_hook_sets_up_new_worktrees() {
-    let e = Env::new(&[("spurline.toml", PORTS), (".gitignore", ".env\n")]);
+    let e = Env::new(&[
+        ("spurline.toml", "[ports]\nstep = 10\nPORT = 44000\n"),
+        (".gitignore", ".env\n"),
+    ]);
     e.cmd(&e.main).args(["hook", "git"]).assert().success();
     e.cmd(&e.main)
         .args(["hook", "git"])
@@ -282,7 +288,7 @@ fn git_hook_sets_up_new_worktrees() {
     assert!(
         fs::read_to_string(path.join(".env"))
             .unwrap()
-            .contains("PORT=41010")
+            .contains("PORT=44010")
     );
     e.cmd(&e.main)
         .args(["hook", "git", "--remove"])
@@ -294,7 +300,7 @@ fn git_hook_sets_up_new_worktrees() {
 #[test]
 fn claude_hooks_create_and_remove() {
     let e = Env::new(&[
-        ("spurline.toml", PORTS),
+        ("spurline.toml", "[ports]\nstep = 10\nPORT = 45000\n"),
         (".gitignore", ".env\n.claude/worktrees/\n"),
     ]);
     e.cmd(&e.main).args(["hook", "claude"]).assert().success();
@@ -317,7 +323,7 @@ fn claude_hooks_create_and_remove() {
     assert!(
         fs::read_to_string(path.join(".env"))
             .unwrap()
-            .contains("PORT=41010")
+            .contains("PORT=45010")
     );
 
     let input = format!("{{\"worktree_path\":\"{}\"}}", path.display());
